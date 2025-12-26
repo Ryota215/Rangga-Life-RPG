@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangga Life RPG - Ultimate Template</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            color: #e4e4e7;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .section {
+            background: #1e1e2e;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .section-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: #a78bfa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 32px;
+            background: linear-gradient(180deg, #6366f1, #8b5cf6);
+            border-radius: 2px;
+        }
+
+        .subsection {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(139, 92, 246, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid #8b5cf6;
+        }
+
+        .subsection-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #c4b5fd;
+            margin-bottom: 15px;
+        }
+
+        .card {
+            background: #2a2a3e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #818cf8;
+            margin-bottom: 10px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #2a2a3e 0%, #1e1e2e 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #818cf8;
+            box-shadow: 0 4px 20px rgba(129, 140, 248, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #fff;
+            margin: 8px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            border-radius: 6px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .badge-common { background: #6b7280; color: #fff; }
+        .badge-uncommon { background: #10b981; color: #fff; }
+        .badge-rare { background: #3b82f6; color: #fff; }
+        .badge-epic { background: #8b5cf6; color: #fff; }
+        .badge-legend { background: #f59e0b; color: #fff; }
+        .badge-mythic { background: #ef4444; color: #fff; }
+
+        .formula {
+            background: #0f0f1e;
+            border-left: 4px solid #6366f1;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #60a5fa;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .list-item {
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 6px;
+            border-left: 3px solid #6366f1;
+            transition: all 0.2s;
+        }
+
+        .list-item:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateX(5px);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #2a2a3e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table th {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tr:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .glow-text {
+            color: #fbbf24;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+            font-weight: 700;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .icon {
+            font-size: 1.5em;
+            margin-right: 8px;
+        }
+
+        .callout {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .callout-title {
+            color: #fbbf24;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.8); }
+        }
+
+        .glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header glow">
+            <h1>🎮 RANGGA LIFE RPG</h1>
+            <p>Ultimate Productivity Gamification System</p>
+            <div style="margin-top: 20px;">
+                <span class="badge badge-legend">⚔️ Combat Ready</span>
+                <span class="badge badge-epic">💎 Rune System</span>
+                <span class="badge badge-mythic">⚙️ Enhancement</span>
+            </div>
+        </div>
+
+        <!-- PLAYER DASHBOARD -->
+        <div class="section">
+            <div class="section-title">📊 Player Dashboard</div>
+            
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Level</div>
+                    <div class="stat-value">10</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%;"></div>
+                    </div>
+                    <small>6,500 / 10,000 EXP</small>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">Dollar ($)</div>
+                    <div class="stat-value glow-text">25,340</div>
+                    <small>1 EXP = 1 Dollar</small>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">Attack Power</div>
+                    <div class="stat-value" style="color: #ef4444;">1,284</div>
+                    <small>Base: 110 | Weapon: 150 | Runes: 24</small>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">Current Streak</div>
+                    <div class="stat-value" style="color: #10b981;">7 Days</div>
+                    <small>Longest: 15 days 🔥</small>
+                </div>
+            </div>
+
+            <div class="callout">
+                <div class="callout-title">⚡ Quest Energy Available</div>
+                You have <strong>5 attacks</strong> ready for boss battles!<br>
+                Complete more quests to gain attack energy.
+            </div>
+        </div>
+
+        <!-- QUEST SYSTEM -->
+        <div class="section">
+            <div class="section-title">📝 Quest System</div>
+            
+            <div class="subsection">
+                <div class="subsection-title">Daily Quests</div>
+                
+                <div class="card">
+                    <div class="card-title">📚 Study Programming - 1 hour</div>
+                    <div style="margin: 10px 0;">
+                        <span class="badge badge-rare">Academic</span>
+                        <span class="badge" style="background: #f59e0b;">Medium Difficulty</span>
+                    </div>
+                    <div class="formula">Damage: 50 × (1 + 0.1 × Level) × Weapon × Skills = ~1,500 DMG</div>
+                    <div style="margin-top: 10px;">
+                        <strong>Rewards:</strong> 100 EXP | 100$ | 30 min entertainment | ⚡2 Attack Energy
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">💪 Morning Exercise - 30 minutes</div>
+                    <div style="margin: 10px 0;">
+                        <span class="badge badge-epic" style="background: #ef4444;">Physical</span>
+                        <span class="badge" style="background: #10b981;">Easy</span>
+                    </div>
+                    <div class="formula">Damage: 30 × (1 + 0.1 × Level) × Weapon × Skills = ~900 DMG</div>
+                    <div style="margin-top: 10px;">
+                        <strong>Rewards:</strong> 50 EXP | 50$ | 20 min entertainment | ⚡1 Attack Energy
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🕌 Evening Prayer - Tahajud</div>
+                    <div style="margin: 10px 0;">
+                        <span class="badge badge-uncommon" style="background: #10b981;">Spiritual</span>
+                        <span class="badge" style="background: #10b981;">Easy</span>
+                    </div>
+                    <div class="formula">Damage: 40 × (1 + 0.1 × Level) × Weapon × Skills = ~1,200 DMG</div>
+                    <div style="margin-top: 10px;">
+                        <strong>Rewards:</strong> 80 EXP | 80$ | 25 min entertainment | ⚡1 Attack Energy
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout">
+                <div class="callout-title">💡 Quest Energy System</div>
+                <strong>How it works:</strong><br>
+                1. Complete quests to gain Attack Energy (⚡)<br>
+                2. Go to Boss Battle screen<br>
+                3. Use energy to attack boss (1 energy = 1 attack)<br>
+                4. Choose skills and strategy for each attack<br><br>
+                <strong>Alternative:</strong> Enable "Auto-Damage Mode" in settings for casual play
+            </div>
+        </div>
+
+        <!-- BOSS SYSTEM -->
+        <div class="section">
+            <div class="section-title">👹 Boss System</div>
+            
+            <div class="grid-2">
+                <div class="card" style="border: 2px solid #f59e0b;">
+                    <div class="card-title">📅 Weekly Boss</div>
+                    <h3 style="color: #fbbf24; margin: 10px 0;">🐉 Procrastination Dragon</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%; background: linear-gradient(90deg, #ef4444, #f59e0b);"></div>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <strong>6,000 / 15,000 HP</strong>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <span class="badge badge-legend">Level 10</span>
+                        <span class="badge" style="background: #f59e0b;">Medium</span>
+                    </div>
+                    <div class="formula">HP = 1,000 × (1 + 10 × 0.5) = 6,000 HP</div>
+                    <div style="margin-top: 15px;">
+                        <strong>Drops:</strong><br>
+                        • 5-10 Items (Various rarities)<br>
+                        • 1-2 Runes<br>
+                        • 500 EXP | 500$
+                    </div>
+                    <button class="button" style="margin-top: 15px;">⚔️ BATTLE NOW</button>
+                </div>
+
+                <div class="card" style="border: 2px solid #ef4444;">
+                    <div class="card-title">📅 Monthly Boss</div>
+                    <h3 style="color: #ef4444; margin: 10px 0;">👹 Chaos of Inconsistency</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%; background: linear-gradient(90deg, #8b5cf6, #ef4444);"></div>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <strong>54,000 / 67,500 HP</strong> | Phase: 2/3
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <span class="badge badge-mythic">Level 10</span>
+                        <span class="badge" style="background: #ef4444;">Hard</span>
+                    </div>
+                    <div class="formula">HP = 5,000 × (1 + 10 × 0.8) × 1.5 = 67,500 HP</div>
+                    <div style="margin-top: 15px;">
+                        <strong>Strategy Required:</strong><br>
+                        • Phase 1: Normal attacks<br>
+                        • Phase 2: +30% ATK, debuffs ⚠️<br>
+                        • Phase 3: ENRAGE mode! 💀<br><br>
+                        <strong>Drops:</strong> 10-15 Items | 3-5 Runes | Guaranteed Legendary
+                    </div>
+                    <button class="button" style="margin-top: 15px;">⚔️ CONTINUE BATTLE</button>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">⚔️ Combat System</div>
+                
+                <div class="callout">
+                    <div class="callout-title">🎮 Turn-Based Combat</div>
+                    <strong>Your Turn:</strong><br>
+                    1. <strong>Basic Attack:</strong> Deal normal damage<br>
+                    2. <strong>Use Skill:</strong> Active skills with cooldowns<br>
+                    3. <strong>Defend:</strong> +50% DEF for 1 turn<br>
+                    4. <strong>Use Item:</strong> Potions, buffs<br>
+                    5. <strong>Retreat:</strong> Save progress, fight later<br><br>
+                    
+                    <strong>Boss Turn:</strong><br>
+                    Boss attacks with patterns. Different attacks each turn!<br>
+                    You take damage based on your DEF stat.<br><br>
+                    
+                    <strong>Phase System:</strong><br>
+                    Monthly bosses get stronger as HP drops:<br>
+                    • 100-67% HP: Phase 1 (Normal)<br>
+                    • 67-34% HP: Phase 2 (+30% ATK)<br>
+                    • 34-0% HP: Phase 3 (ENRAGE! +60% ATK)
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📊 Damage Calculation</div>
+                    <div class="formula">
+Total Damage = (Base ATK + Weapon ATK) × (1 + Enhancement%) 
+             × Skill Multiplier × (1 + Rune Bonuses)
+             
+If Critical Hit:
+Final Damage = Total Damage × (Crit Damage%)
+
+Example at Level 10:
+Base: 110 ATK
+Weapon: 150 ATK (+7 enhanced = +35%)
+Skill: Power Strike (200% multiplier)
+Runes: +24% ATK
+                    </div>
+                    <div style="margin-top: 10px; color: #fbbf24;">
+                        <strong>Result: ~1,800 damage per attack!</strong><br>
+                        With crit (10% chance): ~2,700 damage! 💥
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EQUIPMENT & ENHANCEMENT -->
+        <div class="section">
+            <div class="section-title">⚙️ Enhancement System</div>
+            
+            <div class="card" style="border: 2px solid #fbbf24;">
+                <div class="card-title">🗡️ Scholar Blade +7 ✨</div>
+                <div style="margin: 10px 0;">
+                    <span class="badge badge-epic">Epic Weapon</span>
+                    <span class="badge badge-legend">+7 Enhanced</span>
+                </div>
+                
+                <table class="table">
+                    <tr>
+                        <th>Stat</th>
+                        <th>Current (+7)</th>
+                        <th>Next (+8)</th>
+                    </tr>
+                    <tr>
+                        <td>Base Damage</td>
+                        <td>150</td>
+                        <td>150</td>
+                    </tr>
+                    <tr>
+                        <td>Enhancement Bonus</td>
+                        <td style="color: #10b981;">+35% (7 × 5%)</td>
+                        <td style="color: #fbbf24;">+40% (8 × 5%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Damage</strong></td>
+                        <td style="color: #60a5fa; font-size: 1.2em;"><strong>202</strong></td>
+                        <td style="color: #fbbf24; font-size: 1.2em;"><strong>210</strong></td>
+                    </tr>
+                </table>
+
+                <div style="margin: 20px 0;">
+                    <div style="margin-bottom: 10px;"><strong>Next Enhancement:</strong></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%; background: linear-gradient(90deg, #f59e0b, #ef4444);"></div>
+                    </div>
+                    <div style="margin-top: 10px; color: #f59e0b;">
+                        <strong>Success Rate: 50%</strong> ⚠️<br>
+                        <small>Use Blessed Stone for +10% rate!</small>
+                    </div>
+                </div>
+
+                <div style="background: rgba(239, 68, 68, 0.1); padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <strong>Cost:</strong><br>
+                    💰 12,800 Dollar<br>
+                    🔮 Enhancement Stone × 1<br>
+                    ✨ Blessed Stone × 1 (optional)
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="button">🔨 ENHANCE</button>
+                    <button class="button" style="background: linear-gradient(135deg, #10b981, #059669);">✨ USE BLESSED (+10%)</button>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">📈 Enhancement Rates & Costs</div>
+                
+                <table class="table">
+                    <tr>
+                        <th>Level</th>
+                        <th>Success Rate</th>
+                        <th>Cost (Dollar)</th>
+                        <th>Bonus</th>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <td>+0 → +1</td>
+                        <td style="color: #10b981;"><strong>100%</strong></td>
+                        <td>100</td>
+                        <td>+5% DMG/DEF</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <td>+1 → +2</td>
+                        <td style="color: #10b981;"><strong>100%</strong></td>
+                        <td>200</td>
+                        <td>+10%</td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.2);">
+                        <td>+2 → +3</td>
+                        <td style="color: #10b981;"><strong>100%</strong></td>
+                        <td>400</td>
+                        <td>+15%</td>
+                    </tr>
+                    <tr>
+                        <td>+3 → +4</td>
+                        <td style="color: #fbbf24;">90%</td>
+                        <td>800</td>
+                        <td>+20%</td>
+                    </tr>
+                    <tr>
+                        <td>+4 → +5</td>
+                        <td style="color: #fbbf24;">80%</td>
+                        <td>1,600</td>
+                        <td>+25% + White Glow ✨</td>
+                    </tr>
+                    <tr>
+                        <td>+7 → +8</td>
+                        <td style="color: #f59e0b;">50%</td>
+                        <td>12,800</td>
+                        <td>+40%</td>
+                    </tr>
+                    <tr>
+                        <td>+9 → +10</td>
+                        <td style="color: #ef4444;">30%</td>
+                        <td>51,200</td>
+                        <td>+50% + Gold Glow 🌟</td>
+                    </tr>
+                    <tr style="background: rgba(239, 68, 68, 0.2);">
+                        <td>+12 → +13</td>
+                        <td style="color: #ef4444;"><strong>5%</strong></td>
+                        <td>400,000</td>
+                        <td>+65% + Rainbow Glow 🌈</td>
+                    </tr>
+                </table>
+
+                <div class="callout">
+                    <div class="callout-title">✅ SAFE ENHANCEMENT</div>
+                    <strong>NO RISK:</strong> If enhancement fails, your item stays at current level!<br>
+                    You only lose the Dollar and materials used.<br>
+                    <strong>Your equipment NEVER breaks or downgrades!</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- RUNE SYSTEM -->
+        <div class="section">
+            <div class="section-title">💎 Rune System</div>
+            
+            <div class="grid-2">
+                <div class="card" style="border: 2px solid #8b5cf6;">
+                    <div class="card-title">🗡️ Weapon: Scholar Blade +7</div>
+                    <div style="display: flex; gap: 15px; margin: 20px 0;">
+                        <div style="text-align: center;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #ef4444, #f59e0b); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 2em; box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);">
+                                💎
+                            </div>
+                            <small style="color: #ef4444; font-weight: 600;">Rage T2</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 2em; box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);">
+                                💎
+                            </div>
+                            <small style="color: #818cf8; font-weight: 600;">Haste T1</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 80px; height: 80px; background: rgba(99, 102, 241, 0.2); border-radius: 8px; border: 2px dashed rgba(99, 102, 241, 0.5); display: flex; align-items: center; justify-content: center; font-size: 2em;">
+                                ⭕
+                            </div>
+                            <small style="color: #6b7280;">Empty</small>
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(139, 92, 246, 0.1); padding: 15px; border-radius: 8px;">
+                        <strong>Current Rune Effects:</strong><br>
+                        • Rune of Rage T2: +12% ATK, +5% Crit<br>
+                        • Rune of Haste T1: -10% Skill Cooldown<br><br>
+                        <strong>Total Bonus: +12% ATK, +5% Crit, -10% CD</strong>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button class="button">📌 Socket Rune</button>
+                        <button class="button" style="background: linear-gradient(135deg, #ef4444, #991b1b);">🔧 Remove (500$)</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📦 Available Runes (23)</div>
+                    
+                    <div class="list">
+                        <div class="list-item" style="border-left-color: #ef4444;">
+                            <strong>💎 Rune of Vampirism T1</strong><br>
+                            <span class="badge badge-epic">Epic Attack</span><br>
+                            Effect: 5% Lifesteal
+                        </div>
+                        <div class="list-item" style="border-left-color: #fbbf24;">
+                            <strong>💎 Rune of Fortune T2</strong><br>
+                            <span class="badge badge-legend">Legendary Utility</span><br>
+                            Effect: +15% Rare Drop Rate
+                        </div>
+                        <div class="list-item" style="border-left-color: #8b5cf6;">
+                            <strong>💎 Rune of Mastery T3</strong><br>
+                            <span class="badge badge-mythic">Mythic Special</span><br>
+                            Effect: All skills -1 turn cooldown
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">💎 Rune Types & Effects</div>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title" style="color: #ef4444;">⚔️ Attack Runes</div>
+                        <ul class="list">
+                            <li class="list-item">
+                                <strong>Rune of Rage</strong><br>
+                                T1: +8% ATK, +3% Crit<br>
+                                T4: +24% ATK, +10% Crit + First attack guaranteed crit
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Precision</strong><br>
+                                T1: +12% Crit Damage<br>
+                                T4: +36% Crit Damage + Ignore 20% DEF
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Haste</strong><br>
+                                T1: -10% Skill Cooldown<br>
+                                T4: -30% Skill Cooldown + Extra turn once per battle
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Vampirism</strong><br>
+                                T1: 5% Lifesteal<br>
+                                T4: 15% Lifesteal + Overheal becomes shield
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title" style="color: #10b981;">🛡️ Defense Runes</div>
+                        <ul class="list">
+                            <li class="list-item">
+                                <strong>Rune of Fortitude</strong><br>
+                                T1: +10% Max HP, +5% DEF<br>
+                                T4: +30% Max HP, +15% DEF + Auto-heal 5% per turn
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Regeneration</strong><br>
+                                T1: Heal 2% HP per turn<br>
+                                T4: Heal 6% HP per turn + Remove debuffs
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Evasion</strong><br>
+                                T1: +8% Dodge Chance<br>
+                                T4: +24% Dodge + Perfect dodge heals 10% HP
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Thorns</strong><br>
+                                T1: Reflect 10% damage<br>
+                                T4: Reflect 30% damage + Stun attacker
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title" style="color: #fbbf24;">✨ Utility Runes</div>
+                        <ul class="list">
+                            <li class="list-item">
+                                <strong>Rune of Wealth</strong><br>
+                                T1: +20% Dollar gain<br>
+                                T4: +60% Dollar + Boss drops 2× Dollar
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Experience</strong><br>
+                                T1: +15% EXP gain<br>
+                                T4: +45% EXP + Quest gives bonus EXP based on streak
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Fortune</strong><br>
+                                T1: +10% Rare drop rate<br>
+                                T4: +30% + Guaranteed 1 extra rare+ item from bosses
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title" style="color: #ef4444;">🌟 Special Runes (Mythic)</div>
+                        <ul class="list">
+                            <li class="list-item">
+                                <strong>Rune of Phoenix</strong><br>
+                                T1: Revive once with 30% HP<br>
+                                T4: Revive TWICE with 100% HP + All buffs
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Time</strong><br>
+                                T1: Extra turn once per battle<br>
+                                T4: 3 Extra turns + Skip boss turn once
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Mastery</strong><br>
+                                T1: All skills -1 turn cooldown<br>
+                                T4: All skills -2 turns + No energy cost
+                            </li>
+                            <li class="list-item">
+                                <strong>Rune of Titan</strong><br>
+                                T1: Transform: +50% stats for 3 turns<br>
+                                T4: Transform: +150% stats for 5 turns + Invincible
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">🔧 Rune Operations</div>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">📌 Socket Rune</div>
+                        <div class="formula">
+Cost: FREE (first time)
+Requirement: Empty socket available
+
+Process:
+1. Select item with empty socket
+2. Choose rune from inventory
+3. Drag & drop into socket
+4. Effect applied immediately!
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">🔧 Remove Rune</div>
+                        <div class="formula">
+Cost: 500$ per rune
+
+Process:
+1. Select socketed rune
+2. Pay 500$ removal fee
+3. Rune returns to inventory intact
+4. Socket becomes empty (can reuse)
+
+Note: You can swap runes anytime!
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">⬆️ Upgrade Rune</div>
+                        <div class="formula">
+Cost: 1,000$ + 3 same runes (same type & tier)
+
+Example:
+Rune of Rage T1 × 3 → Rune of Rage T2
+
+Tier Progression:
+T1 → T2: 1.5× effect
+T2 → T3: 2× effect
+T3 → T4: 3× effect + Special bonus!
+
+Max tier: T4 (Legendary effect)
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">➕ Add Socket</div>
+                        <div class="formula">
+Item: Socket Punch (Rare drop from bosses)
+Cost: 5,000$ per attempt
+
+Success Rates:
+1st socket: 50%
+2nd socket: 30%
+3rd socket: 10%
+
+Max: 3 sockets per item
+Failed attempt = Lost money only
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout">
+                <div class="callout-title">💡 Rune Strategy Tips</div>
+                <strong>For Monthly Boss:</strong> Stack ATK + Crit runes for burst damage<br>
+                <strong>For Survival:</strong> HP + Regeneration + Evasion combo<br>
+                <strong>For Farming:</strong> Wealth + Fortune + Experience for max gains<br>
+                <strong>For Speedrun:</strong> Haste + Time + Mastery for unlimited skills!<br><br>
+                <strong>Pro Tip:</strong> Rune of Phoenix T4 = never lose boss fights! 🔥
+            </div>
+        </div>
+
+        <!-- SKILL SYSTEM -->
+        <div class="section">
+            <div class="section-title">🧠 Skill System</div>
+            
+            <div class="subsection">
+                <div class="subsection-title">⚔️ Active Skills (Equip 4 max)</div>
+                
+                <div class="grid-2">
+                    <div class="card" style="border: 2px solid #ef4444;">
+                        <div class="card-title">⚔️ Power Strike</div>
+                        <div style="margin: 10px 0;">
+                            <span class="badge badge-epic">Active</span>
+                            <span class="badge" style="background: #ef4444;">Physical</span>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong>Effect:</strong> Deal 200% ATK damage to boss<br>
+                            <strong>Cooldown:</strong> 3 turns<br>
+                            <strong>Energy Cost:</strong> 20
+                        </div>
+                        <div class="formula">Damage = Total ATK × 2.0</div>
+                        <div style="margin-top: 10px;">
+                            <strong>Cost:</strong> 2 Skill Points | 500$<br>
+                            <strong>Required:</strong> Level 5
+                        </div>
+                        <button class="button" style="margin-top: 10px;">🔓 UNLOCK</button>
+                    </div>
+
+                    <div class="card" style="border: 2px solid #3b82f6;">
+                        <div class="card-title">🌀 Whirlwind</div>
+                        <div style="margin: 10px 0;">
+                            <span class="badge badge-rare">Active AoE</span>
+                            <span class="badge" style="background: #ef4444;">Physical</span>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong>Effect:</strong> 150% ATK to all enemies<br>
+                            <strong>Cooldown:</strong> 5 turns<br>
+                            <strong>Energy Cost:</strong> 30
+                        </div>
+                        <div class="formula">Perfect for multi-phase bosses!</div>
+                        <div style="margin-top: 10px;">
+                            <strong>Cost:</strong> 3 Skill Points | 1,000$
+                        </div>
+                    </div>
+
+                    <div class="card" style="border: 2px solid #10b981;">
+                        <div class="card-title">💪 Focus Mode</div>
+                        <div style="margin: 10px 0;">
+                            <span class="badge badge-uncommon">Active Buff</span>
+                            <span class="badge" style="background: #3b82f6;">Academic</span>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong>Effect:</strong> +30% damage for 3 turns<br>
+                            <strong>Cooldown:</strong> 6 turns<br>
+                            <strong>Energy Cost:</strong> 25
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <strong>Unlocked ✅</strong> | Equipped: Slot 3
+                        </div>
+                    </div>
+
+                    <div class="card" style="border: 2px solid #fbbf24;">
+                        <div class="card-title">🔥 ULTIMATE: Discipline Burst</div>
+                        <div style="margin: 10px 0;">
+                            <span class="badge badge-mythic">Ultimate</span>
+                            <span class="badge" style="background: #10b981;">Spiritual</span>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong>Effect:</strong> 500% ATK + Stun boss 1 turn<br>
+                            <strong>Charge:</strong> Deal 10,000 damage to charge<br>
+                            <strong>Energy Cost:</strong> 50
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%; background: linear-gradient(90deg, #fbbf24, #ef4444);"></div>
+                        </div>
+                        <div style="margin-top: 10px;">6,500 / 10,000 damage dealt</div>
+                        <div style="margin-top: 10px;">
+                            <strong>Required:</strong> Level 20<br>
+                            <strong>Cost:</strong> 10 Skill Points | 5,000$
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">🔄 Passive Skills (Always Active)</div>
+                
+                <table class="table">
+                    <tr>
+                        <th>Skill</th>
+                        <th>Category</th>
+                        <th>Effect</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Deep Focus</strong></td>
+                        <td><span class="badge" style="background: #3b82f6;">Academic</span></td>
+                        <td>+15% EXP from reading quests</td>
+                        <td style="color: #10b981;">✅ Unlocked</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deadline Slayer</strong></td>
+                        <td><span class="badge" style="background: #3b82f6;">Academic</span></td>
+                        <td>Main Quest damage +200</td>
+                        <td style="color: #10b981;">✅ Unlocked</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Momentum</strong></td>
+                        <td><span class="badge" style="background: #ef4444;">Physical</span></td>
+                        <td>Consecutive physical quests +10% DMG (stacks)</td>
+                        <td style="color: #6b7280;">🔒 Locked</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Iron Will</strong></td>
+                        <td><span class="badge" style="background: #ef4444;">Physical</span></td>
+                        <td>Physical boss -10% HP</td>
+                        <td style="color: #6b7280;">🔒 Locked</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inner Calm</strong></td>
+                        <td><span class="badge" style="background: #10b981;">Spiritual</span></td>
+                        <td>Daily quest clear bonus: +30 DMG</td>
+                        <td style="color: #10b981;">✅ Unlocked</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Discipline Flow</strong></td>
+                        <td><span class="badge" style="background: #10b981;">Spiritual</span></td>
+                        <td>Streak doesn't reset once per week</td>
+                        <td style="color: #fbbf24;">⏳ 3 SP | 2,000$</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- SHOP & CRAFTING -->
+        <div class="section">
+            <div class="section-title">🏪 Shop & Crafting</div>
+            
+            <div class="subsection">
+                <div class="subsection-title">💰 Weapon Shop</div>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">⚔️ Iron Sword</div>
+                        <span class="badge badge-common">Common</span>
+                        <div style="margin: 15px 0;">
+                            <strong>Base Damage:</strong> 50<br>
+                            <strong>Sockets:</strong> 1<br>
+                            <strong>Required Level:</strong> 1
+                        </div>
+                        <div style="margin-top: 10px; font-size: 1.5em; color: #fbbf24;">
+                            <strong>💰 500$</strong>
+                        </div>
+                        <button class="button" style="margin-top: 10px;">🛒 BUY</button>
+                    </div>
+
+                    <div class="card" style="border: 2px solid #8b5cf6;">
+                        <div class="card-title">🗡️ Scholar Blade</div>
+                        <span class="badge badge-epic">Epic</span>
+                        <div style="margin: 15px 0;">
+                            <strong>Base Damage:</strong> 150<br>
+                            <strong>Sockets:</strong> 2<br>
+                            <strong>Passive:</strong> +20% Academic EXP<br>
+                            <strong>Required Level:</strong> 10
+                        </div>
+                        <div style="margin-top: 10px; font-size: 1.5em; color: #fbbf24;">
+                            <strong>💰 5,000$</strong>
+                        </div>
+                        <button class="button" style="margin-top: 10px;">🛒 BUY</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">🔨 Crafting Recipes</div>
+                
+                <div class="card" style="border: 2px solid #8b5cf6;">
+                    <div class="card-title">⚒️ Craft: Scholar Blade (Epic)</div>
+                    
+                    <div style="margin: 20px 0;">
+                        <strong>Required Materials:</strong>
+                        <div class="list">
+                            <div class="list-item">
+                                <strong>Focus Crystal</strong> × 2 (Have: 5) ✅
+                            </div>
+                            <div class="list-item">
+                                <strong>Iron Fragment</strong> × 5 (Have: 8) ✅
+                            </div>
+                            <div class="list-item">
+                                <strong>Academic Essence</strong> × 1 (Have: 1) ✅
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(139, 92, 246, 0.1); padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <strong>Result:</strong><br>
+                        Scholar Blade (Epic)<br>
+                        • 150 Base Damage<br>
+                        • 2 Sockets<br>
+                        • +20% Academic EXP<br>
+                        • Can be enhanced to +13
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <strong>Crafting Cost:</strong> 💰 500$
+                    </div>
+
+                    <button class="button" style="margin-top: 15px; width: 100%;">🔨 CRAFT NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROGRESSION & BALANCING -->
+        <div class="section">
+            <div class="section-title">📈 Progression & Balancing</div>
+            
+            <div class="subsection">
+                <div class="subsection-title">Level 1-50 Power Curve</div>
+                
+                <table class="table">
+                    <tr>
+                        <th>Level</th>
+                        <th>Expected ATK</th>
+                        <th>Expected DEF</th>
+                        <th>Expected HP</th>
+                        <th>Weekly Boss HP</th>
+                    </tr>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td>10</td>
+                        <td>5</td>
+                        <td>100</td>
+                        <td>1,500</td>
+                    </tr>
+                    <tr style="background: rgba(99, 102, 241, 0.1);">
+                        <td><strong>10</strong></td>
+                        <td>110</td>
+                        <td>65</td>
+                        <td>500</td>
+                        <td>6,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>20</strong></td>
+                        <td>310</td>
+                        <td>185</td>
+                        <td>1,300</td>
+                        <td>11,000</td>
+                    </tr>
+                    <tr style="background: rgba(99, 102, 241, 0.1);">
+                        <td><strong>30</strong></td>
+                        <td>610</td>
+                        <td>365</td>
+                        <td>2,900</td>
+                        <td>16,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>50</strong></td>
+                        <td>1,510</td>
+                        <td>905</td>
+                        <td>7,100</td>
+                        <td>26,000</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">Monthly Boss Math</div>
+                
+                <div class="card">
+                    <div class="card-title">📊 Balance Example (Level 10)</div>
+                    
+                    <div class="formula">
+Boss HP Formula:
+HP = 5,000 × (1 + Level × 0.8) × 1.5
+
+Level 10:
+HP = 5,000 × (1 + 10 × 0.8) × 1.5
+HP = 5,000 × 9 × 1.5
+HP = 67,500 HP
+
+Player Damage per Quest (with gear + skills):
+~1,500 damage average
+
+Required Quests:
+67,500 ÷ 1,500 = 45 quests
+
+Days in month: 30
+Quests per day: 45 ÷ 30 = 1.5 quests/day
+
+✅ BALANCED! Achievable but requires consistency!
+                    </div>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">💡 Strategy for Monthly Boss</div>
+                    <strong>Week 1:</strong> Chip away 25% HP (~15 quests)<br>
+                    <strong>Week 2:</strong> Reach Phase 2 (~15 quests) - Boss gets harder!<br>
+                    <strong>Week 3:</strong> Survive Phase 3 (~10 quests) - ENRAGE mode<br>
+                    <strong>Week 4:</strong> Final push (~5 quests) - Victory! 🎉<br><br>
+                    <strong>Pro Tips:</strong><br>
+                    • Save Ultimate skill for Phase 3<br>
+                    • Equip HP/DEF runes before Phase 3<br>
+                    • Use Blessed Stones for weapon enhancement<br>
+                    • Stack ATK runes for burst damage
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK START GUIDE -->
+        <div class="section" style="background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);">
+            <div class="section-title">🚀 Quick Start Guide</div>
+            
+            <div class="subsection">
+                <div class="subsection-title">Day 1: Getting Started</div>
+                <div class="list">
+                    <div class="list-item">
+                        <strong>1.</strong> Create your character & set daily goals
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Set up 3-5 daily quests (study, exercise, habits)
+                    </div>
+                    <div class="list-item">
+                        <strong>3.</strong> Complete first quest → get attack energy
+                    </div>
+                    <div class="list-item">
+                        <strong>4.</strong> Battle weekly boss with your attacks
+                    </div>
+                    <div class="list-item">
+                        <strong>5.</strong> Collect loot → equip items
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">Week 1: Build Foundation</div>
+                <div class="list">
+                    <div class="list-item">
+                        <strong>Goal:</strong> Defeat first weekly boss
+                    </div>
+                    <div class="list-item">
+                        <strong>Focus:</strong> Complete 2-3 quests daily
+                    </div>
+                    <div class="list-item">
+                        <strong>Rewards:</strong> Basic gear, 1-2 runes
+                    </div>
+                    <div class="list-item">
+                        <strong>Level:</strong> Reach Level 3-5
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">Month 1: First Milestone</div>
+                <div class="list">
+                    <div class="list-item">
+                        <strong>Goal:</strong> Defeat monthly boss
+                    </div>
+                    <div class="list-item">
+                        <strong>Strategy:</strong> 1.5 quests/day average
+                    </div>
+                    <div class="list-item">
+                        <strong>Progression:</strong><br>
+                        • Week 1: Enhance weapon to +3<br>
+                        • Week 2: Socket first runes<br>
+                        • Week 3: Unlock active skills<br>
+                        • Week 4: Boss final battle!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COPY TO NOTION -->
+        <div class="section" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); text-align: center;">
+            <h2 style="color: #000; font-size: 2.5em; margin-bottom: 20px;">
+                📋 Ready to Copy to Notion!
+            </h2>
+            <p style="color: #000; font-size: 1.3em; margin-bottom: 30px;">
+                This template contains:<br>
+                ✅ Complete game systems<br>
+                ✅ All formulas & calculations<br>
+                ✅ Balanced progression<br>
+                ✅ Beautiful UI design<br>
+                ✅ Ready to use!
+            </p>
+            
+            <div style="background: rgba(0,0,0,0.1); padding: 30px; border-radius: 12px; margin: 20px 0;">
+                <h3 style="color: #000; margin-bottom: 15px;">How to Use in Notion:</h3>
+                <p style="color: #000; text-align: left; max-width: 600px; margin: 0 auto; line-height: 2;">
+                    <strong>1.</strong> Select all content (Ctrl+A / Cmd+A)<br>
+                    <strong>2.</strong> Copy (Ctrl+C / Cmd+C)<br>
+                    <strong>3.</strong> Open Notion → New Page<br>
+                    <strong>4.</strong> Paste (Ctrl+V / Cmd+V)<br>
+                    <strong>5.</strong> Notion will convert HTML to blocks automatically!<br>
+                    <strong>6.</strong> Add your own quest templates & track progress
+                </p>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button class="button" style="font-size: 1.2em; padding: 20px 40px; background: linear-gradient(135deg, #000, #1e1e2e); cursor: pointer;" onclick="document.execCommand('selectAll'); document.execCommand('copy'); alert('✅ Copied! Now paste into Notion!');">
+                    📋 COPY ALL TO CLIPBOARD
+                </button>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 40px; color: #6b7280;">
+            <p>Created with ❤️ for productivity gamification</p>
+            <p style="margin-top: 10px;">v1.0 - Complete System</p>
+        </div>
+    </div>
+</body>
+</html>
